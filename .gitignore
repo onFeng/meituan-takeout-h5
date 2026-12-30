@@ -1,0 +1,36 @@
+.DS_Store
+node_modules
+/dist
+
+
+# local env files
+.env
+.env.local
+.env.*.local
+
+# Log files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor directories and files
+.idea
+.vscode
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# 构建打包产物（部署时临时生成，不入库）
+*.tar.gz
+
+# 个人文件（简历等，不入库）
+*.docx
+
+# Python 后端（全局兜底，server/.gitignore 也有一份）
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/

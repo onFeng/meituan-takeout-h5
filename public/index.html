@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <link rel="icon" href="<%= BASE_URL %>favicon.ico" />
+    <script src="http://at.alicdn.com/t/c/font_4151027_e65xq9z5v6.js"></script>
+    <title><%= htmlWebpackPlugin.options.title %></title>
+    <style>
+      /* 电脑等宽屏（≥750px）适配：
+         1. 锁定 html 字号为 75px（750px 设计稿基准），避免 amfe-flexible 按窗口宽算字号
+            导致浏览器缩放时字号二次放大、页面爆炸；
+         2. 页面收成 750px 居中，缩放时整体等比变化。
+         这段必须写在 index.html，因为 base.css 里的 px 会被 postcss-pxtorem 转成 rem。 */
+      @media screen and (min-width: 750px) {
+        html {
+          font-size: 75px !important;
+          background: #e8e8e8;
+        }
+        #app {
+          max-width: 750px;
+          margin: 0 auto;
+          background: #f5f5f5;
+          box-shadow: 0 0 24px rgba(0, 0, 0, 0.08);
+        }
+        /* fixed 定位的底栏 / 悬浮按钮按视口定位会跑出手机框，统一收进 750px 内居中。
+           注意：不能用 transform 居中 —— .order 这类类名同时被订单页根节点复用，
+           transform 会作用到普通流元素上把整页左移；改用 left/right:0 + margin auto，
+           这对 static 元素无效，不会误伤页面。 */
+        .van-action-bar,
+        .van-submit-bar,
+        .van-tabbar,
+        .van-address-list__bottom,
+        .order,
+        .buy,
+        .submitOrder {
+          max-width: 750px !important;
+          left: 0 !important;
+          right: 0 !important;
+          margin-left: auto !important;
+          margin-right: auto !important;
+        }
+        .ai-fab {
+          right: calc(50% - 359px) !important;
+        }
+        /* 底部弹窗（AI 助手等）同样是 fixed 按视口定位，会铺满整个窗口。
+           用 left + 负 margin 居中，不用 transform，避免破坏 Vant 的弹出动画。 */
+        .van-popup--bottom {
+          left: 50% !important;
+          right: auto !important;
+          margin-left: -375px;
+          max-width: 750px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>
+      <strong
+        >We're sorry but <%= htmlWebpackPlugin.options.title %> doesn't work
+        properly without JavaScript enabled. Please enable it to
+        continue.</strong
+      >
+    </noscript>
+    <div id="app"></div>
+    <!-- built files will be auto injected -->
+  </body>
+</html>
